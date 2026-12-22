@@ -1,0 +1,13 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.6
+efficientnet_lite_pytorch==0.1.0
+streamlit>=1.50
+opencv-python-headless>=4.9
+numpy>=1.26
+pandas>=2.1
+pillow>=10
+pydicom>=3.0
+pylibjpeg>=2.0
+pylibjpeg-libjpeg>=2.1
+pylibjpeg-openjpeg>=2.3
+reportlab>=4.0

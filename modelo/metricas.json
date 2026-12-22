@@ -1,0 +1,166 @@
+{
+ "version": "v2",
+ "poblaciones": {
+  "adulto": {
+   "calibracion": [
+    0.46294184966539176,
+    0.722181183995642
+   ],
+   "umbral": 0.5,
+   "umbral_alta": 0.9
+  },
+  "pediatrico": {
+   "calibracion": [
+    1.5614755629178454,
+    -3.647778677288007
+   ],
+   "umbral": 0.5,
+   "umbral_alta": 0.6
+  }
+ },
+ "test": {
+  "adulto": {
+   "n": 292,
+   "vp": 142,
+   "fn": 9,
+   "fp": 51,
+   "vn": 90,
+   "exactitud": 79.5,
+   "sensibilidad": 94.0,
+   "ic_sensibilidad": [
+    89.1,
+    96.8
+   ],
+   "especificidad": 63.8,
+   "auc": 0.883
+  },
+  "pediatrico": {
+   "n": 624,
+   "vp": 378,
+   "fn": 12,
+   "fp": 58,
+   "vn": 176,
+   "exactitud": 88.8,
+   "sensibilidad": 96.9,
+   "ic_sensibilidad": [
+    94.7,
+    98.2
+   ],
+   "especificidad": 75.2,
+   "auc": 0.902
+  }
+ },
+ "test_corte_por_defecto": {
+  "adulto": {
+   "n": 292,
+   "vp": 123,
+   "fn": 28,
+   "fp": 28,
+   "vn": 113,
+   "exactitud": 80.8,
+   "sensibilidad": 81.5,
+   "ic_sensibilidad": [
+    74.5,
+    86.8
+   ],
+   "especificidad": 80.1,
+   "auc": 0.883
+  },
+  "pediatrico": {
+   "n": 624,
+   "vp": 389,
+   "fn": 1,
+   "fp": 96,
+   "vn": 138,
+   "exactitud": 84.5,
+   "sensibilidad": 99.7,
+   "ic_sensibilidad": [
+    98.6,
+    100.0
+   ],
+   "especificidad": 59.0,
+   "auc": 0.902
+  }
+ },
+ "val": {
+  "adulto": {
+   "n": 154,
+   "vp": 66,
+   "fn": 7,
+   "fp": 41,
+   "vn": 40,
+   "exactitud": 68.8,
+   "sensibilidad": 90.4,
+   "ic_sensibilidad": [
+    81.5,
+    95.3
+   ],
+   "especificidad": 49.4,
+   "auc": 0.82
+  },
+  "pediatrico": {
+   "n": 610,
+   "vp": 410,
+   "fn": 45,
+   "fp": 2,
+   "vn": 153,
+   "exactitud": 92.3,
+   "sensibilidad": 90.1,
+   "ic_sensibilidad": [
+    87.0,
+    92.5
+   ],
+   "especificidad": 98.7,
+   "auc": 0.996
+  }
+ },
+ "control_adultos": {
+  "mismo_periodo": {
+   "n": 179,
+   "auc": 0.892
+  },
+  "vista_AP": {
+   "n": 161,
+   "auc": 0.866
+  },
+  "vista_PA": {
+   "n": 131,
+   "auc": 0.901
+  }
+ },
+ "v1_auc_test": {
+  "adulto": 0.45,
+  "pediatrico": 0.928
+ },
+ "fp16": {
+  "mb_fp32": 13.7,
+  "mb_fp16": 6.9,
+  "reduccion_pct": 49.7,
+  "cambios_de_resultado": 0
+ },
+ "dominio": {
+  "test_marcado_pct": 0.22
+ },
+ "latencia_ms": {
+  "mediana": 27,
+  "p95": 33
+ },
+ "limites": [
+  "No ha sido validado en pacientes chilenos ni en un centro de salud. Las cifras vienen de bases públicas de China y Estados Unidos.",
+  "Busca signos compatibles con neumonía. No está entrenado para neumotórax, fracturas, nódulos, derrame aislado ni otras enfermedades.",
+  "En adultos la exactitud queda bajo la meta de 85%: el corte prioriza no omitir casos y genera más falsas alarmas.",
+  "A veces se fija en catéteres, electrodos u otros dispositivos y no en el pulmón. Pasa en el ejemplo adulto_5: el mapa sirve para detectarlo.",
+  "Las etiquetas de adultos (NIH) se extrajeron automáticamente de informes escritos y contienen errores.",
+  "No hay pruebas suficientes entre 6 y 17 años.",
+  "Texto impreso sobre la placa, como un nombre, no se borra. Recorta esa zona antes de subirla."
+ ],
+ "ficha": {
+  "Arquitectura": "EfficientNet-Lite0 en PyTorch, transferencia desde ImageNet",
+  "Explicabilidad": "Grad-CAM++ sobre la última capa convolucional",
+  "Preprocesamiento": "256 × 256 píxeles, CLAHE y estandarización por placa",
+  "Datos": "5.856 placas pediátricas (Kermany et al., 2018, CC BY 4.0) y 1.000 de adultos (NIH ChestX-ray, selección de Ozturk et al., 2020)",
+  "Separación": "por paciente; ningún paciente aparece en más de una partición",
+  "Corte de alerta": "elegido en validación para una sensibilidad de al menos 90% en cada población",
+  "Peso del modelo": "6,9 MB en FP16 (13,7 MB en FP32), sin cambios de resultado en test"
+ }
+}
